@@ -177,32 +177,165 @@
             <!-- 아키텍처 -->
             <section class="block" data-tab="아키텍처">
               <h4 class="block-title">시스템 아키텍처</h4>
-              <div class="arch" role="img" aria-label="Client에서 Nginx를 거쳐 Next.js 프런트엔드와 Blue/Green Spring Boot 백엔드로 요청이 전달되고, 백엔드는 RDS PostgreSQL을 사용합니다. 배포는 GitHub Actions, ECR, S3, CodeDeploy로 이어지고, 관측은 Prometheus, Loki, Grafana, Alertmanager, Sentry로 구성됩니다.">
-                <div class="arch-row arch-main">
-                  <div class="node node-muted">Client</div>
-                  <span class="edge">→</span>
-                  <div class="node">Nginx<small>clickchecker.dev · HTTPS</small></div>
-                  <span class="edge">→</span>
-                  <div class="node-group">
-                    <div class="node">Next.js<small>/ , /guide, /dashboard</small></div>
-                    <div class="node node-accent">
-                      Spring Boot<small>/api/** · Blue ⇄ Green</small>
-                    </div>
-                  </div>
-                  <span class="edge">→</span>
-                  <div class="node">PostgreSQL<small>Amazon RDS</small></div>
+              <figure class="arch">
+                <p class="arch-hint" aria-hidden="true">옆으로 밀어서 전체 보기 →</p>
+                <div class="arch-scroll">
+                  <svg class="arch-svg" viewBox="0 0 980 588" role="img" aria-labelledby="arch-title arch-desc">
+                    <title id="arch-title">Click Checker 시스템 아키텍처</title>
+                    <desc id="arch-desc">사용자 요청은 EC2의 Nginx로 들어와 화면 경로는 Next.js로, /api 경로는 Blue 또는 Green 중 활성 Spring Boot로 전달됩니다. 백엔드는 Amazon RDS PostgreSQL을 사용하고 예외는 Sentry로 보냅니다. Prometheus, Promtail과 Loki, Grafana, Alertmanager가 같은 EC2에서 지표와 로그를 수집하고 알림은 Discord로 보냅니다. prod 브랜치에 push하면 GitHub Actions가 이미지를 ECR에, 배포 번들을 S3에 올리고 CodeDeploy가 EC2에 배포합니다.</desc>
+                    <defs>
+                      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M0,0 L10,5 L0,10 z" class="arr-solid"/>
+                      </marker>
+                      <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M0,0 L10,5 L0,10 z" class="arr-muted"/>
+                      </marker>
+                    </defs>
+
+                    <!-- 영역: EC2 -->
+                    <rect class="zone" x="160" y="20" width="610" height="420" rx="18"/>
+                    <text class="zone-label" x="182" y="48">AWS EC2 · Docker Compose</text>
+
+                    <!-- 영역: 외부 관리형 서비스 -->
+                    <text class="zone-label" x="806" y="48">외부 서비스</text>
+
+                    <!-- 요청 흐름 -->
+                    <path class="edge" d="M130,224 H186" marker-end="url(#arr)"/>
+                    <path class="edge" d="M320,210 C350,210 350,96 392,96" marker-end="url(#arr)"/>
+                    <text class="edge-label" x="400" y="146">/ · /guide · /dashboard</text>
+                    <path class="edge" d="M320,238 H384" marker-end="url(#arr)"/>
+                    <text class="edge-label" x="328" y="262">/api/**</text>
+                    <path class="edge" d="M626,226 H796" marker-end="url(#arr)"/>
+                    <text class="edge-label" x="676" y="216">JDBC</text>
+
+                    <!-- 관측·알림 흐름 (점선) -->
+                    <path class="edge edge-dash" d="M505,316 V346" marker-end="url(#arr-muted)"/>
+                    <text class="edge-label edge-label-muted" x="514" y="336">metrics · logs</text>
+                    <path class="edge edge-dash" d="M626,262 C700,262 720,330 796,330" marker-end="url(#arr-muted)"/>
+                    <text class="edge-label edge-label-muted" x="640" y="286">errors</text>
+                    <path class="edge edge-dash" d="M752,396 C776,396 776,410 796,410" marker-end="url(#arr-muted)"/>
+
+                    <!-- 배포 흐름 (점선) -->
+                    <path class="edge edge-dash" d="M696,512 V444" marker-end="url(#arr-muted)"/>
+                    <text class="edge-label edge-label-muted" x="706" y="478">배포</text>
+
+                    <!-- 노드: Client -->
+                    <g class="node node-ghost">
+                      <rect x="20" y="192" width="110" height="64" rx="12"/>
+                      <text class="node-title" x="75" y="220">Client</text>
+                      <text class="node-sub" x="75" y="240">브라우저 · 외부 서버</text>
+                    </g>
+
+                    <!-- 노드: Nginx -->
+                    <g class="node">
+                      <rect x="190" y="192" width="130" height="64" rx="12"/>
+                      <text class="node-title" x="255" y="220">Nginx</text>
+                      <text class="node-sub" x="255" y="240">HTTPS · 경로 분기</text>
+                    </g>
+
+                    <!-- 노드: Next.js -->
+                    <g class="node">
+                      <rect x="396" y="66" width="220" height="60" rx="12"/>
+                      <text class="node-title" x="506" y="92">Next.js</text>
+                      <text class="node-sub" x="506" y="112">관리자 콘솔 · 가이드</text>
+                    </g>
+
+                    <!-- 노드: Spring Boot Blue/Green -->
+                    <g class="group">
+                      <rect x="388" y="160" width="236" height="156" rx="14"/>
+                      <text class="group-label" x="404" y="184">Spring Boot · Blue/Green</text>
+                    </g>
+                    <g class="node node-active">
+                      <rect x="402" y="198" width="100" height="62" rx="10"/>
+                      <text class="node-title" x="452" y="224">Blue</text>
+                      <text class="node-sub" x="452" y="244">:8081 · 활성</text>
+                    </g>
+                    <g class="node node-standby">
+                      <rect x="510" y="198" width="100" height="62" rx="10"/>
+                      <text class="node-title" x="560" y="224">Green</text>
+                      <text class="node-sub" x="560" y="244">:8082 · 대기</text>
+                    </g>
+                    <text class="group-note" x="506" y="292">검증 후 전환 → 기존 Color Drain</text>
+
+                    <!-- 관측 묶음 -->
+                    <g class="group group-soft">
+                      <rect x="186" y="350" width="566" height="72" rx="14"/>
+                      <text class="group-label" x="202" y="372">Observability</text>
+                    </g>
+                    <g class="chip">
+                      <rect x="202" y="382" width="116" height="30" rx="8"/>
+                      <text x="260" y="402">Prometheus</text>
+                    </g>
+                    <g class="chip">
+                      <rect x="326" y="382" width="140" height="30" rx="8"/>
+                      <text x="396" y="402">Promtail → Loki</text>
+                    </g>
+                    <g class="chip">
+                      <rect x="474" y="382" width="100" height="30" rx="8"/>
+                      <text x="524" y="402">Grafana</text>
+                    </g>
+                    <g class="chip">
+                      <rect x="582" y="382" width="124" height="30" rx="8"/>
+                      <text x="644" y="402">Alertmanager</text>
+                    </g>
+
+                    <!-- 외부: RDS, Sentry, Discord -->
+                    <g class="node node-db">
+                      <rect x="800" y="190" width="160" height="70" rx="12"/>
+                      <text class="node-title" x="880" y="219">PostgreSQL</text>
+                      <text class="node-sub" x="880" y="240">Amazon RDS</text>
+                    </g>
+                    <g class="node">
+                      <rect x="800" y="302" width="160" height="56" rx="12"/>
+                      <text class="node-title" x="880" y="326">Sentry</text>
+                      <text class="node-sub" x="880" y="345">예외 추적</text>
+                    </g>
+                    <g class="node">
+                      <rect x="800" y="382" width="160" height="56" rx="12"/>
+                      <text class="node-title" x="880" y="406">Discord</text>
+                      <text class="node-sub" x="880" y="425">장애 알림</text>
+                    </g>
+
+                    <!-- CI/CD 레인 -->
+                    <g class="group group-soft">
+                      <rect x="160" y="480" width="610" height="96" rx="14"/>
+                      <text class="group-label" x="176" y="502">CI/CD · prod 브랜치 push</text>
+                    </g>
+                    <g class="node">
+                      <rect x="176" y="514" width="150" height="48" rx="10"/>
+                      <text class="node-title node-title-sm" x="251" y="535">GitHub Actions</text>
+                      <text class="node-sub" x="251" y="552">빌드 · 테스트</text>
+                    </g>
+                    <g class="node">
+                      <rect x="366" y="514" width="110" height="48" rx="10"/>
+                      <text class="node-title node-title-sm" x="421" y="535">ECR</text>
+                      <text class="node-sub" x="421" y="552">Docker 이미지</text>
+                    </g>
+                    <g class="node">
+                      <rect x="486" y="514" width="110" height="48" rx="10"/>
+                      <text class="node-title node-title-sm" x="541" y="535">S3</text>
+                      <text class="node-sub" x="541" y="552">배포 번들</text>
+                    </g>
+                    <g class="node">
+                      <rect x="636" y="514" width="120" height="48" rx="10"/>
+                      <text class="node-title node-title-sm" x="696" y="535">CodeDeploy</text>
+                      <text class="node-sub" x="696" y="552">EC2 배포 훅</text>
+                    </g>
+                    <rect class="pair" x="358" y="508" width="246" height="60" rx="12"/>
+                    <path class="edge" d="M326,538 H354" marker-end="url(#arr)"/>
+                    <path class="edge" d="M604,538 H632" marker-end="url(#arr)"/>
+
+                    <!-- 범례 -->
+                    <g class="legend">
+                      <path class="edge" d="M806,520 H846" marker-end="url(#arr)"/>
+                      <text x="856" y="524">요청 흐름</text>
+                      <path class="edge edge-dash" d="M806,548 H846" marker-end="url(#arr-muted)"/>
+                      <text x="856" y="552">관측 · 배포</text>
+                    </g>
+                  </svg>
                 </div>
-                <div class="arch-sub">
-                  <div class="arch-lane">
-                    <p class="lane-title">CI/CD</p>
-                    <p class="lane-flow">GitHub Actions <span>→</span> ECR · S3 <span>→</span> CodeDeploy <span>→</span> EC2</p>
-                  </div>
-                  <div class="arch-lane">
-                    <p class="lane-title">Observability</p>
-                    <p class="lane-flow">Prometheus · Loki <span>→</span> Grafana <span>·</span> Alertmanager <span>→</span> Discord <span>·</span> Sentry</p>
-                  </div>
-                </div>
-              </div>
+                <figcaption>새 버전은 대기 중인 Color에 먼저 띄워 검증한 뒤 Nginx를 전환하고, 기존 Color는 처리 중인 요청이 끝나면 종료합니다.</figcaption>
+              </figure>
             </section>
 
             <!-- 기술 스택 -->

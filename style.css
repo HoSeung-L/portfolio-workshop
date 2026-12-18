@@ -1395,87 +1395,202 @@ ol {
   color: var(--primary-dark);
 }
 
-/* 아키텍처 다이어그램 (HTML/CSS) */
+/* 아키텍처 다이어그램 (인라인 SVG) */
 .arch {
-  padding: 28px;
+  margin: 0;
+  padding: 24px;
   background: var(--bg-soft);
   border-radius: var(--radius);
 }
 
-.arch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+/* 좁은 화면에서는 줄이지 않고 가로로 밀어서 보기 */
+.arch-scroll {
+  overflow-x: auto;
 }
 
-.node-group {
-  display: grid;
-  gap: 8px;
-}
-
-.node {
-  padding: 12px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+.arch-hint {
+  display: none;
+  margin-bottom: 10px;
+  font-size: 0.8125rem;
   font-weight: 700;
-  text-align: center;
-  line-height: 1.4;
+  color: var(--primary-dark);
 }
 
-.node small {
+@media (max-width: 800px) {
+  .arch {
+    padding: 16px;
+  }
+
+  .arch-hint {
+    display: block;
+  }
+
+  /* 오른쪽 끝을 흐리게 해서 더 있다는 걸 알림 */
+  .arch-scroll {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+}
+
+.arch-svg {
   display: block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-mute);
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  font-family: inherit;
 }
 
-.node-muted {
-  background: transparent;
-  border-style: dashed;
+.arch-svg text {
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+}
+
+.arch-svg .pair {
+  fill: none;
+  stroke: #b0b8c1;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.arch figcaption {
+  margin-top: 14px;
+  font-size: 0.875rem;
   color: var(--text-sub);
 }
 
-.node-accent {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
+.arch-svg .zone {
+  fill: #fafbfc;
+  stroke: #c9d0d8;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
 }
 
-.edge {
-  color: var(--text-mute);
-  font-weight: 700;
-}
-
-.arch-sub {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.arch-lane {
-  padding: 14px 16px;
-  border: 1px dashed #c9d0d8;
-  border-radius: 12px;
-}
-
-.lane-title {
-  font-size: 0.8125rem;
+.arch-svg .zone-label,
+.arch-svg .group-label {
+  font-size: 13px;
   font-weight: 800;
-  color: var(--primary);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  fill: var(--text-sub);
 }
 
-.lane-flow {
-  font-size: 0.875rem;
+.arch-svg .group rect {
+  fill: #fff;
+  stroke: #b7d3fb;
+  stroke-width: 1.5;
+}
+
+.arch-svg .group-soft rect {
+  fill: #f2f4f6;
+  stroke: var(--border);
+}
+
+.arch-svg .group-note {
+  font-size: 12px;
   font-weight: 600;
+  fill: var(--primary-dark);
+  text-anchor: middle;
 }
 
-.lane-flow span {
-  color: var(--text-mute);
-  margin: 0 2px;
+.arch-svg .node rect {
+  fill: #fff;
+  stroke: #d1d6db;
+  stroke-width: 1.2;
+}
+
+.arch-svg .node-title {
+  font-size: 15px;
+  font-weight: 800;
+  fill: var(--text);
+  text-anchor: middle;
+}
+
+.arch-svg .node-title-sm {
+  font-size: 13.5px;
+}
+
+.arch-svg .node-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: var(--text-mute);
+  text-anchor: middle;
+}
+
+.arch-svg .node-ghost rect {
+  fill: transparent;
+  stroke-dasharray: 5 4;
+}
+
+.arch-svg .node-active rect {
+  fill: var(--primary-soft);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.arch-svg .node-active .node-title {
+  fill: var(--primary-dark);
+}
+
+.arch-svg .node-standby rect {
+  fill: #fff;
+  stroke: #9fd8bd;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.arch-svg .node-standby .node-title {
+  fill: #0e8a4f;
+}
+
+.arch-svg .node-db rect {
+  fill: #eef4ff;
+  stroke: #9dbcf0;
+}
+
+.arch-svg .chip rect {
+  fill: #fff;
+  stroke: var(--border);
+}
+
+.arch-svg .chip text {
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--text);
+  text-anchor: middle;
+}
+
+.arch-svg .edge {
+  fill: none;
+  stroke: #4e5968;
+  stroke-width: 1.6;
+}
+
+.arch-svg .edge-dash {
+  stroke: #8b95a1;
+  stroke-dasharray: 5 4;
+}
+
+.arch-svg .arr-solid {
+  fill: #4e5968;
+}
+
+.arch-svg .arr-muted {
+  fill: #8b95a1;
+}
+
+.arch-svg .edge-label {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--text-sub);
+}
+
+.arch-svg .edge-label-muted {
+  font-weight: 600;
+  fill: var(--text-mute);
+}
+
+.arch-svg .legend text {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text-sub);
 }
 
 /* 기술 선택 기록 */
@@ -1855,15 +1970,6 @@ img[data-zoom]:focus-visible {
     justify-self: start;
   }
 
-  .arch-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .edge {
-    text-align: center;
-    transform: rotate(90deg);
-  }
 }
 
 @media (max-width: 640px) {
@@ -1919,7 +2025,6 @@ img[data-zoom]:focus-visible {
   .feature-grid,
   .retro,
   .decision-grid,
-  .arch-sub,
   .test-design-list {
     grid-template-columns: 1fr;
   }
