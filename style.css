@@ -816,8 +816,42 @@ ol {
 /* 회고 */
 .retro {
   display: grid;
-  grid-template-columns: 3fr 2fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+}
+
+.retro-col {
+  position: relative;
+}
+
+/* 부족했던 점 → 원인 → 다음 행동 흐름을 화살표로 연결 */
+.retro-col:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-mute);
+  font-size: 0.75rem;
+  font-weight: 800;
+  z-index: 1;
+}
+
+.retro strong {
+  color: var(--text);
+}
+
+.retro a {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .retro-col {
@@ -1140,6 +1174,14 @@ ol {
   .arch-sub,
   .test-design-list {
     grid-template-columns: 1fr;
+  }
+
+  .retro-col:not(:last-child)::after {
+    content: "↓";
+    right: 50%;
+    top: auto;
+    bottom: -11px;
+    transform: translateX(50%);
   }
 
   .nav-links li:nth-child(n + 3) {
