@@ -1031,18 +1031,74 @@ ol {
 .trouble {
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 28px;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .trouble + .trouble {
-  margin-top: 16px;
+  margin-top: 10px;
 }
 
+.trouble[open] {
+  border-color: #c9dcf8;
+  box-shadow: 0 8px 24px rgba(49, 130, 246, 0.06);
+}
+
+.trouble-body {
+  padding: 0 28px 28px;
+}
+
+/* 아코디언 머리: 접혀 있을 때도 제목·분류·결과가 한 줄에 */
 .trouble-head {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
+  padding: 18px 24px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius);
+  transition: background 0.2s;
+}
+
+.trouble-head::-webkit-details-marker {
+  display: none;
+}
+
+.trouble-head:hover {
+  background: var(--bg-soft);
+}
+
+.trouble-head:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.trouble-head::after {
+  content: "⌄";
+  flex-shrink: 0;
+  margin-left: 4px;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--text-mute);
+  transition: transform 0.25s;
+}
+
+.trouble[open] > .trouble-head {
+  margin-bottom: 4px;
+}
+
+.trouble[open] > .trouble-head::after {
+  transform: rotate(180deg);
+}
+
+.trouble-result {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .trouble-num {
@@ -1053,7 +1109,7 @@ ol {
 
 .trouble-head h5 {
   flex: 1;
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -1559,6 +1615,92 @@ ol {
   color: #8b95a1;
 }
 
+/* ===== 상세 섹션 탭 ===== */
+.detail-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 32px;
+  padding: 5px;
+  background: var(--bg-soft);
+  border-radius: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.detail-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.detail-tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-sub);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.detail-tab:hover {
+  color: var(--text);
+}
+
+.detail-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--primary-dark);
+  box-shadow: 0 2px 8px rgba(25, 31, 40, 0.08);
+}
+
+.detail-tab:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.tab-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.75rem;
+  line-height: 20px;
+}
+
+/* 탭 안에서는 섹션 구분선·큰 여백이 필요 없음 */
+.tabs-ready > .block {
+  padding: 28px 0 0;
+  border-top: none;
+  margin-top: 0 !important;
+}
+
+.tabs-ready > .block[hidden] {
+  display: none;
+}
+
+/* 탭이 섹션 이름을 대신하므로 섹션 제목은 화면에서만 숨김 (스크린 리더는 읽음) */
+.tabs-ready > .block > .block-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 펼친 뒤에는 '풀어낸 문제' 미리보기가 트러블 슈팅 탭과 겹치므로 숨김 */
+.project:not(.is-collapsed) .project-teasers {
+  display: none;
+}
+
 /* 확대 가능한 이미지 */
 img[data-zoom] {
   cursor: zoom-in;
@@ -1737,8 +1879,41 @@ img[data-zoom]:focus-visible {
     padding: 6px 10px;
   }
 
-  .trouble {
-    padding: 20px;
+  /* 모바일 아코디언 머리: 1줄 번호·제목·화살표, 2줄 결과 배지 (분류 태그는 생략) */
+  .trouble-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 6px 10px;
+    padding: 16px 18px;
+  }
+
+  .trouble-head h5 {
+    grid-column: 2;
+  }
+
+  .trouble-head .tag {
+    display: none;
+  }
+
+  .trouble-head .trouble-result {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .trouble-head::after {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .trouble-body {
+    padding: 0 18px 20px;
+  }
+
+  .detail-tab {
+    flex: 0 0 auto;
+    padding: 9px 14px;
   }
 
   .feature-grid,
@@ -1825,6 +2000,7 @@ img[data-zoom]:focus-visible {
   .questions,
   .project-toggle,
   .project-collapse,
+  .detail-tabs,
   .site-footer {
     display: none;
   }
@@ -1836,6 +2012,10 @@ img[data-zoom]:focus-visible {
   .project-detail {
     grid-template-rows: 1fr !important;
     opacity: 1 !important;
+  }
+
+  .tabs-ready > .block[hidden] {
+    display: block !important;
   }
 
   .fade-up {
