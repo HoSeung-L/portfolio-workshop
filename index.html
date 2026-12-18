@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="이호승 | 기술 선택의 이유를 찾는 백엔드 개발자 포트폴리오">
+  <title>이호승 | 백엔드 개발자 포트폴리오</title>
+  <!-- Pretendard: 국내 서비스·포트폴리오에서 가장 많이 쓰이는 한글 웹폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#about" class="nav-logo">이호승<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Project</a></li>
+        <li><a href="#decisions">Decisions</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== 1. 소개 ===================== -->
+    <section id="about" class="about">
+      <div class="container about-grid">
+        <div class="about-main">
+          <p class="eyebrow fade-up">Backend Developer · 이호승</p>
+
+          <!-- 숫자로 시선을 잡고, "어떻게?"라는 궁금증을 만드는 헤드라인 -->
+          <h1 class="about-title fade-up" style="--delay: 0.1s">
+            <span class="hook">
+              <span class="hook-label">혼합 부하 테스트 · 읽기 p95 응답 시간</span>
+              <s class="hook-before">10.46초</s>
+              <span class="hook-arrow" aria-hidden="true">→</span>
+              <span class="hook-after">1.09초</span>
+            </span>
+            이 숫자 뒤의 <span class="highlight">‘왜’</span>를<br>
+            설명할 수 있는 개발자입니다.
+          </h1>
+
+          <div class="about-desc fade-up" style="--delay: 0.2s">
+            <p>기능을 구현할 때 선택하는 기술마다 이유를 찾습니다. 왜 그 기술이었는지, 다른 대안과의 트레이드오프는 무엇이었는지 비교하며 고민하는 과정을 즐깁니다.</p>
+            <p>좋은 기술보다 <strong>우리 서비스에 필요하고 효율적인 기술</strong>을 선택합니다. 그래서 측정해 보고 효과가 없으면 <strong>직접 만든 기능도 걷어냅니다.</strong></p>
+          </div>
+
+          <div class="about-actions fade-up" style="--delay: 0.3s">
+            <a href="#projects" class="btn btn-primary">프로젝트 보러가기 <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/HoSeung-L" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://clickchecker.dev" class="btn btn-ghost" target="_blank" rel="noopener">운영 중인 서비스</a>
+            <a href="mailto:ihs0529@naver.com" class="btn btn-ghost">Email</a>
+          </div>
+        </div>
+
+        <!-- 면접에서 이야기를 이끌어낼 질문 카드: 누르면 해당 내용으로 이동 -->
+        <aside class="questions fade-up" style="--delay: 0.4s" aria-label="함께 이야기하고 싶은 질문">
+          <p class="questions-title">이런 질문에 답할 수 있습니다</p>
+          <ol class="question-list">
+            <li>
+              <a href="#design-tenant">
+                <span class="q">organizationId를 왜 요청에서 받지 않았을까?</span>
+                <span class="a">인증 결과로 테넌트 범위 확정</span>
+              </a>
+            </li>
+            <li>
+              <a href="#trouble-2">
+                <span class="q">Blue-Green 배포인데 왜 요청이 실패했을까?</span>
+                <span class="a">배포 중 실패율 5.57% → 0.00%</span>
+              </a>
+            </li>
+            <li>
+              <a href="#decisions">
+                <span class="q">직접 만든 rollup을 왜 걷어냈을까?</span>
+                <span class="a">혼합 부하에서 반복 회귀 확인</span>
+              </a>
+            </li>
+            <li>
+              <a href="#trouble-4">
+                <span class="q">이 경로만 JPA 대신 네이티브 SQL을 쓴 이유는?</span>
+                <span class="a">DB 왕복 횟수 감소</span>
+              </a>
+            </li>
+          </ol>
+        </aside>
+
+        <!-- 30초 안에 훑어보는 채용 담당자를 위한 핵심 수치 (모두 저장소 문서의 측정 기록 기준) -->
+        <dl class="hero-metrics fade-up" style="--delay: 0.5s">
+          <div>
+            <dt>쓰기 p95 응답 시간</dt>
+            <dd>-88<span>%</span></dd>
+            <p>8.47초 → 1.00초 · 로컬 혼합 부하</p>
+          </div>
+          <div>
+            <dt>처리 못 한 요청 (dropped)</dt>
+            <dd>-99<span>%</span></dd>
+            <p>8,572건 → 120건 · 로컬 혼합 부하</p>
+          </div>
+          <div>
+            <dt>운영 도메인 혼합 부하</dt>
+            <dd>300<span>RPS</span></dd>
+            <p>실패율 0% · 실제 처리 289 req/s</p>
+          </div>
+          <div>
+            <dt>배포 중 요청 실패율</dt>
+            <dd>0.00<span>%</span></dd>
+            <p>개선 전 5.57% · 운영 환경 쓰기 요청</p>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== 2. 프로젝트 ===================== -->
+    <section id="projects" class="projects">
+      <div class="container">
+        <p class="eyebrow">Project</p>
+        <h2 class="section-title">Click Checker</h2>
+
+        <article class="project">
+          <!-- 개요 -->
+          <header class="project-head">
+            <div class="project-head-top">
+              <p class="project-tagline">멀티테넌트 제품 분석 서비스</p>
+              <div class="project-links">
+                <a href="https://github.com/HoSeung-L/click-checker" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://clickchecker.dev" target="_blank" rel="noopener">clickchecker.dev ↗</a>
+              </div>
+            </div>
+            <p class="project-summary">
+              제품에서 발생하는 사용자 이벤트(조회, 클릭, 회원가입, 구매)를 API Key로 수집하고,
+              조직 단위로 집계해 방문 경로·이벤트 추이·재방문·전환 흐름을 대시보드에서 분석하는 서비스입니다.
+              단순 CRUD가 아니라 <strong>이벤트 적재 API, 분석 API, 관리자 콘솔, 무중단 배포, 관측, 부하 테스트</strong>까지
+              하나의 운영 서비스로 연결했습니다.
+            </p>
+            <dl class="project-meta">
+              <div><dt>기간</dt><dd>2026.01 – 2026.03 개발 · 이후 운영</dd></div>
+              <div><dt>인원</dt><dd>1인 개인 프로젝트</dd></div>
+              <div><dt>역할</dt><dd>기획 · 설계 · 백엔드/프런트엔드 개발 · 배포 · 운영</dd></div>
+            </dl>
+          </header>
+
+          <!-- 아키텍처 -->
+          <section class="block">
+            <h3 class="block-title">시스템 아키텍처</h3>
+            <div class="arch" role="img" aria-label="Client에서 Nginx를 거쳐 Next.js 프런트엔드와 Blue/Green Spring Boot 백엔드로 요청이 전달되고, 백엔드는 RDS PostgreSQL을 사용합니다. 배포는 GitHub Actions, ECR, S3, CodeDeploy로 이어지고, 관측은 Prometheus, Loki, Grafana, Alertmanager, Sentry로 구성됩니다.">
+              <div class="arch-row arch-main">
+                <div class="node node-muted">Client</div>
+                <span class="edge">→</span>
+                <div class="node">Nginx<small>clickchecker.dev · HTTPS</small></div>
+                <span class="edge">→</span>
+                <div class="node-group">
+                  <div class="node">Next.js<small>/ , /guide, /dashboard</small></div>
+                  <div class="node node-accent">
+                    Spring Boot<small>/api/** · Blue ⇄ Green</small>
+                  </div>
+                </div>
+                <span class="edge">→</span>
+                <div class="node">PostgreSQL<small>Amazon RDS</small></div>
+              </div>
+              <div class="arch-sub">
+                <div class="arch-lane">
+                  <p class="lane-title">CI/CD</p>
+                  <p class="lane-flow">GitHub Actions <span>→</span> ECR · S3 <span>→</span> CodeDeploy <span>→</span> EC2</p>
+                </div>
+                <div class="arch-lane">
+                  <p class="lane-title">Observability</p>
+                  <p class="lane-flow">Prometheus · Loki <span>→</span> Grafana <span>·</span> Alertmanager <span>→</span> Discord <span>·</span> Sentry</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 기술 스택 -->
+          <section class="block">
+            <h3 class="block-title">기술 스택</h3>
+            <dl class="stack">
+              <div>
+                <dt>Backend</dt>
+                <dd><span>Java 21</span><span>Spring Boot 3.5</span><span>Spring Security</span><span>JPA</span><span>Querydsl</span><span>Flyway</span><span>Caffeine</span></dd>
+              </div>
+              <div>
+                <dt>Database</dt>
+                <dd><span>PostgreSQL</span><span>Amazon RDS</span></dd>
+              </div>
+              <div>
+                <dt>Infra · CI/CD</dt>
+                <dd><span>AWS EC2</span><span>ECR</span><span>S3</span><span>CodeDeploy</span><span>Docker Compose</span><span>Nginx</span><span>GitHub Actions</span></dd>
+              </div>
+              <div>
+                <dt>Observability</dt>
+                <dd><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Promtail</span><span>Alertmanager</span><span>Sentry</span></dd>
+              </div>
+              <div>
+                <dt>Test · Frontend</dt>
+                <dd><span>k6</span><span>Next.js</span><span>React</span></dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- 주요 설계 -->
+          <section class="block">
+            <h3 class="block-title">주요 설계</h3>
+            <ul class="feature-grid">
+              <li id="design-tenant">
+                <strong>테넌트 범위는 인증 결과로</strong>
+                <p>클라이언트가 보낸 organizationId를 믿으면 다른 조직 데이터에 접근할 수 있습니다. Spring Security 필터에서 검증한 <b>Principal</b>로 조직 범위를 확정하고, 저장·조회·집계에 일관되게 적용했습니다.</p>
+              </li>
+              <li>
+                <strong>사람용 인증과 제품용 인증 분리</strong>
+                <p>외부 서버가 호출하는 제품 API는 <b>X-API-Key</b>, 웹 콘솔은 <b>JWT</b>(Access/Refresh 분리)로 나눴습니다. 콘솔은 OWNER / ADMIN / VIEWER 역할로 기능 범위를 제어합니다.</p>
+              </li>
+              <li>
+                <strong>API Key 보안</strong>
+                <p>원문 대신 pepper를 섞은 <b>HMAC-SHA256</b> 해시만 저장합니다. kid로 키를 빠르게 찾고, <b>constant-time</b> 비교로 타이밍 공격 가능성을 줄였습니다.</p>
+              </li>
+              <li>
+                <strong>원본 보존 + 정규화</strong>
+                <p>raw path와 event type은 그대로 저장하고, RouteTemplate·EventTypeMapping으로 분석용 공통 키를 제공합니다. 매칭되지 않은 값은 숨기지 않고 UNMATCHED로 드러냅니다.</p>
+              </li>
+              <li>
+                <strong>검증 후 전환하는 무중단 배포</strong>
+                <p>새 Color를 먼저 띄워 직접 검증(Direct Smoke)한 뒤에만 Nginx를 전환하고, 공개 도메인에서 다시 검증합니다. 실패하면 기존 Color를 유지합니다.</p>
+              </li>
+              <li>
+                <strong>요청 단위로 추적하는 관측 체계</strong>
+                <p>Nginx에서 만든 requestId로 Nginx·앱 로그를 연결하고, Sentry에는 release·조직·인증 방식을 함께 남겨 어떤 배포의 어떤 요청에서 난 오류인지 바로 찾습니다.</p>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 기술 선택 기록 -->
+          <section class="block" id="decisions">
+            <h3 class="block-title">기술 선택 기록 <small>측정해 보고 남긴 것과 걷어낸 것</small></h3>
+
+            <div class="test-design">
+              <p class="test-design-title">어떻게 측정했나 · 실제 사용 흐름에 가까운 혼합 부하 시나리오</p>
+              <ul class="test-design-list">
+                <li><b>Write 95% / Read 5%</b><span>이벤트 적재와 대시보드 조회를 동시에</span></li>
+                <li><b>6개 조직 · 24만 이벤트</b><span>식별 사용자 7,200명 공통 데이터셋</span></li>
+                <li><b>Hot 50 / Warm 30 / Cold 20</b><span>조직별로 트래픽이 몰리도록 편중</span></li>
+                <li><b>warm-up 2분 + rerun</b><span>첫 실행 편차를 걸러내는 판단 기준</span></li>
+              </ul>
+            </div>
+
+            <div class="decision-grid">
+              <div class="decision decision-keep">
+                <p class="decision-label">남긴 것</p>
+                <ul>
+                  <li><b>(organization_id, occurred_at) 인덱스</b> 조직별 기간 조회의 공통 비용 절감</li>
+                  <li><b>EventUser 네이티브 upsert</b> 쓰기 hot path의 DB 왕복 감소</li>
+                  <li><b>overview 5분 응답 캐시</b> 반복 조회 비용 절감</li>
+                  <li><b>시계열 조회의 hourly rollup</b> watermark + advisory lock으로 중복 집계 방지</li>
+                  <li><b>메타데이터 Caffeine 캐시</b> 경로·이벤트 타입 매핑 조회 절감</li>
+                </ul>
+              </div>
+              <div class="decision decision-drop">
+                <p class="decision-label">걷어낸 것</p>
+                <ul>
+                  <li>
+                    <b>overview rollup 조회</b>
+                    완성되지 않은 시간 구간 보정, 원본 꼬리 데이터 처리, 상위 항목 재집계가 겹치며 혼합 부하에서 반복적으로 느려졌습니다.
+                  </li>
+                  <li>
+                    <b>routes / event-types 집계 rollup</b>
+                    단독 시나리오에서는 빨라 보였지만, 혼합 부하에서는 요청당 fan-out이 커져 재실행에서도 회귀했습니다.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="decision-insight">
+              <strong>결론</strong> rollup은 <b>응답 모양과 집계 축이 맞는 경로</b>(시계열)에서만 이득이었습니다.
+              단독 로직의 장점이 아니라 실제 혼합 부하 결과를 기준으로 채택 여부를 결정했습니다.
+            </p>
+          </section>
+
+          <!-- 트러블 슈팅 -->
+          <section class="block" id="troubleshooting">
+            <h3 class="block-title">트러블 슈팅</h3>
+
+            <!-- 01 -->
+            <article class="trouble" id="trouble-1">
+              <header class="trouble-head">
+                <span class="trouble-num">01</span>
+                <h4>혼합 부하에서 읽기·쓰기 응답이 함께 무너지는 문제</h4>
+                <span class="tag">Performance</span>
+              </header>
+              <div class="trouble-body">
+                <dl class="steps">
+                  <div class="step"><dt>문제</dt><dd>이벤트 적재와 분석 조회가 동시에 들어오는 혼합 부하에서 읽기·쓰기 p95가 모두 8초를 넘고, 처리하지 못한 요청이 8,572건 발생.</dd></div>
+                  <div class="step"><dt>원인</dt><dd>분석 조회가 매번 원본 events 전체를 요청 시점에 집계했고, 쓰기 hot path에는 API Key 사용 시각 반복 갱신·조직 재조회·사용자 조회 후 생성 같은 앞단 비용이 쌓여 있었음.</dd></div>
+                  <div class="step"><dt>해결</dt><dd>쓰기는 앞단 비용 제거와 네이티브 upsert로, 읽기는 인덱스·응답 캐시·시계열 rollup으로 개선. 효과가 없던 rollup 실험 2건은 <a href="#decisions">걷어냄</a>.</dd></div>
+                  <div class="step step-result"><dt>결과</dt><dd>같은 시나리오 기준 p95 약 90% 단축, dropped 8,572건 → 120건. 운영 도메인에서도 300 RPS 혼합 부하를 실패율 0%로 처리.</dd></div>
+                </dl>
+
+                <div class="compare" aria-label="p95 응답 시간 개선 전후 비교">
+                  <p class="compare-title">로컬 혼합 부하(M2) · p95 응답 시간</p>
+                  <div class="compare-row">
+                    <span class="compare-label">읽기</span>
+                    <div class="bars">
+                      <div class="bar bar-before" style="--w: 100%"><span>10.46초</span></div>
+                      <div class="bar bar-after" style="--w: 10.4%"><span>1.09초</span></div>
+                    </div>
+                  </div>
+                  <div class="compare-row">
+                    <span class="compare-label">쓰기</span>
+                    <div class="bars">
+                      <div class="bar bar-before" style="--w: 81%"><span>8.47초</span></div>
+                      <div class="bar bar-after" style="--w: 9.6%"><span>1.00초</span></div>
+                    </div>
+                  </div>
+                  <p class="compare-legend"><i class="dot dot-before"></i>개선 전 <i class="dot dot-after"></i>개선 후</p>
+                </div>
+
+                <p class="learned"><strong>배운 점</strong> 모든 데이터를 요청 시점에 집계하는 방식의 한계와 읽기 성능·데이터 최신성 사이의 트레이드오프를 이해했습니다. 또한 첫 실행 결과만으로 판단하면 틀린 결론을 낼 수 있어, warm-up과 재실행을 판단 기준에 포함했습니다.</p>
+              </div>
+            </article>
+
+            <!-- 02 -->
+            <article class="trouble" id="trouble-2">
+              <header class="trouble-head">
+                <span class="trouble-num">02</span>
+                <h4>Blue-Green 배포 중 쓰기 요청이 끊기는 문제</h4>
+                <span class="tag">Deployment</span>
+              </header>
+              <div class="trouble-body">
+                <dl class="steps">
+                  <div class="step"><dt>문제</dt><dd>지속적인 쓰기 요청 중 배포하자 요청 실패율 <strong>5.57%</strong>(334건) 발생. 읽기 경로는 문제가 없었음.</dd></div>
+                  <div class="step"><dt>추적</dt><dd>
+                    Nginx 에러 로그에서 <code>Connection reset by peer</code>, <code>upstream prematurely closed</code>를 확인.
+                    처음엔 기존 Color 종료 타이밍을 의심해 종료를 늦췄지만 재발했고, 배포 로그를 다시 대조한 끝에 <b>진짜 원인</b>을 찾음.
+                  </dd></div>
+                  <div class="step"><dt>원인</dt><dd>배포 초반 공통 인프라를 다시 띄우는 단계에서 <code>prometheus → app-blue</code> 의존 관계 때문에, <b>아직 트래픽을 받던 기존 앱이 재생성</b>되고 있었음.</dd></div>
+                  <div class="step"><dt>해결</dt><dd>
+                    의존 관계와 배포 중 인프라 기동을 제거하고, 처리 중인 요청 수를 확인하는 Drain 절차를 앱에 추가.
+                    <ol class="flow">
+                      <li>대상 Color 기동</li>
+                      <li>Direct Smoke</li>
+                      <li>Nginx 전환</li>
+                      <li>Public Smoke</li>
+                      <li>기존 Color Drain</li>
+                      <li>처리 중 요청 0 확인 후 종료</li>
+                    </ol>
+                  </dd></div>
+                  <div class="step step-result"><dt>결과</dt><dd>배포 중 쓰기 요청 6,001건 기준 실패율 <strong>5.57% → 0.00%</strong>, p95 44.26ms.</dd></div>
+                </dl>
+                <p class="learned"><strong>배운 점</strong> 단순히 종료를 늦추는 것은 해결이 아니라 증상 완화였습니다. 무중단 배포는 트래픽 전환뿐 아니라 "배포가 서비스 중인 앱을 건드리지 않는지"와 기존 요청의 완료까지 보장해야 합니다.</p>
+              </div>
+            </article>
+
+            <!-- 03 -->
+            <article class="trouble" id="trouble-3">
+              <header class="trouble-head">
+                <span class="trouble-num">03</span>
+                <h4>CodeDeploy 배포 시간 초과 문제</h4>
+                <span class="tag">CI/CD</span>
+              </header>
+              <div class="trouble-body">
+                <dl class="steps">
+                  <div class="step"><dt>문제</dt><dd>ApplicationStart 단계가 300초 제한 시간을 초과해 배포 실패.</dd></div>
+                  <div class="step"><dt>원인</dt><dd>제한 시간을 900초로 늘려 원인을 먼저 확인한 결과, 제한된 EC2 자원에서 이미지 빌드와 서비스 실행을 함께 수행하는 구조가 병목이었음.</dd></div>
+                  <div class="step step-result"><dt>해결</dt><dd>시간을 늘리는 대신 구조를 변경. GitHub Actions가 이미지를 빌드해 ECR에 올리고, EC2는 이미지를 내려받아 실행과 전환만 담당.</dd></div>
+                </dl>
+                <p class="learned"><strong>배운 점</strong> 빌드 환경과 실행 환경의 책임을 분리하면 운영 서버의 부담이 줄고 배포 과정의 예측 가능성이 높아집니다.</p>
+              </div>
+            </article>
+
+            <!-- 04 -->
+            <article class="trouble" id="trouble-4">
+              <header class="trouble-head">
+                <span class="trouble-num">04</span>
+                <h4>이벤트 수집 경로의 사용자 식별 처리 최적화</h4>
+                <span class="tag">Database</span>
+              </header>
+              <div class="trouble-body">
+                <dl class="steps">
+                  <div class="step"><dt>문제</dt><dd>이벤트마다 외부 사용자 ID로 기존 사용자를 조회하고, 없으면 생성하는 과정(select-then-insert)이 쓰기 부하의 병목으로 작용.</dd></div>
+                  <div class="step"><dt>해결</dt><dd>PostgreSQL의 <code>CTE</code>, <code>ON CONFLICT DO NOTHING</code>, <code>RETURNING</code>을 활용해 조회와 생성을 단일 SQL로 통합. 이 경로에만 선택적으로 네이티브 SQL 적용.</dd></div>
+                  <div class="step step-result"><dt>결과</dt><dd>
+                    데이터베이스 왕복 횟수를 줄이고 쓰기 처리 성능 개선. 로컬 쓰기 전용 부하 테스트에서 개선 후 처리 한계를 <strong>200~250 RPS</strong> 사이로 확인.
+                    <span class="note">※ 쓰기 전용(W2) 시나리오의 결과로, 위의 혼합 부하 수치와는 테스트 조건이 다릅니다.</span>
+                  </dd></div>
+                </dl>
+
+                <pre class="code" aria-label="사용자 조회·생성 SQL"><code><span class="c">-- 없으면 만들고, 있으면 기존 id를 반환 (한 번의 왕복)</span>
+<span class="k">WITH</span> inserted <span class="k">AS</span> (
+    <span class="k">INSERT INTO</span> users (organization_id, external_user_id, ...)
+    <span class="k">VALUES</span> (:organizationId, :externalUserId, ...)
+    <span class="k">ON CONFLICT</span> (organization_id, external_user_id) <span class="k">DO NOTHING</span>
+    <span class="k">RETURNING</span> id
+)
+<span class="k">SELECT</span> id <span class="k">FROM</span> inserted
+<span class="k">UNION ALL</span>
+<span class="k">SELECT</span> u.id <span class="k">FROM</span> users u
+<span class="k">WHERE</span> u.organization_id = :organizationId
+  <span class="k">AND</span> u.external_user_id = :externalUserId
+<span class="k">LIMIT</span> 1;</code></pre>
+
+                <p class="learned"><strong>배운 점</strong> ORM 중심의 데이터 접근 방식과 데이터베이스 네이티브 SQL의 트레이드오프를 이해했습니다. 전체를 바꾸기보다 성능이 중요한 경로에만 선택적으로 적용했습니다.</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- 회고 -->
+          <section class="block">
+            <h3 class="block-title">회고</h3>
+            <div class="retro">
+              <div class="retro-col">
+                <p class="retro-label">아쉬운 점</p>
+                <p>다양한 기술을 접목하다 보니 프로젝트의 규모가 커졌고, 처음 시작할 때의 가장 핵심적인 비즈니스를 지키지 못했습니다.
+                  기술을 먼저 도입하고 구조를 만든 뒤 핵심 비즈니스를 올리다 보니 핵심 기능의 개발 기간이 짧아졌고,
+                  기술에 맞춘 개발이 진행되면서 비즈니스 문제 해결에 집중하지 못했습니다.</p>
+              </div>
+              <div class="retro-col retro-next">
+                <p class="retro-label">다음에는</p>
+                <p>핵심 비즈니스 개발을 먼저 우선한 뒤, 측정으로 필요가 확인된 지점에만 기술 도입을 고려하는 방식으로 진행하려 합니다.</p>
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">이호승 · Backend Developer</p>
+        <p class="footer-links">
+          <a href="mailto:ihs0529@naver.com">ihs0529@naver.com</a>
+          <a href="https://github.com/HoSeung-L" target="_blank" rel="noopener">github.com/HoSeung-L</a>
+        </p>
+      </div>
+      <a href="#about" class="back-to-top">맨 위로 ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>
